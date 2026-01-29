@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contacts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #f2f2f2;
+    }
+    button {
+      padding: 10px 14px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Contacts</h1>
+
+  <table>
+    <tr>
+      <th>Slot #</th>
+      <th>Number</th>
+    </tr>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <button id="pickBtn">Select a Contact</button>
+
+  <div id="result"></div>
+
+  <script>
+    let names = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+
+    let body = document.getElementById("tableBody");
+    let rows = "";
+
+    for (let i = 0; i < names.length; i++) {
+      rows += "<tr><td>" + i + "</td><td>" + names[i] + "</td></tr>";
+    }
+
+    body.innerHTML = rows;
+
+    let result = document.getElementById("result");
+    let btn = document.getElementById("pickBtn");
+
+    btn.addEventListener("click", function () {
+      let searchAgain = true;
+
+      while (searchAgain) {
+        let keepTrying = true;
+
+        while (keepTrying) {
+          let input = prompt("Enter a slot number (0–5):");
+
+          if (input === null) {
+            keepTrying = false;
+            searchAgain = false;
+          } else {
+            let slot = Number(input);
+
+            if (Number.isNaN(slot) || slot < 0 || slot > 5) {
+              let retry = confirm("That name is not found. Would you like to try again?");
+              if (!retry) {
+                keepTrying = false;
+              }
+            } else {
+              let message = "You selected " + names[slot] + ".";
+              alert(message);
+              result.textContent = message;
+              keepTrying = false;
+            }
+          }
+        }
+
+        if (searchAgain) {
+          let again = confirm("Would you like to select another name?");
+          if (!again) {
+            searchAgain = false;
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
